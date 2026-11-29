@@ -1,0 +1,580 @@
+/* Animated Schematic Flows & Tactile 3D WebGL CAD Test Bench */
+@keyframes flowDash {
+  from { stroke-dashoffset: 28; }
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes airRise {
+  0% { transform: translateY(4px); opacity: 0.35; }
+  50% { transform: translateY(-3px); opacity: 1; }
+  100% { transform: translateY(4px); opacity: 0.35; }
+}
+
+.flow {
+  stroke-dasharray: 8 6;
+  animation: flowDash 1.15s linear infinite;
+}
+
+.flow.paused {
+  opacity: 0.25;
+  animation-play-state: paused;
+}
+
+.air-flow {
+  animation: airRise 1.4s ease-in-out infinite;
+}
+
+.air-flow.paused {
+  opacity: 0.2;
+  animation-play-state: paused;
+}
+
+.bat-cell {
+  fill-opacity: 0.3;
+  transition: fill 0.35s ease, stroke 0.35s ease;
+}
+
+.led-d1,
+.led-d2 {
+  opacity: 1;
+  transition: opacity 0.25s ease;
+}
+
+.led-d1.lit,
+.led-d2.lit {
+  opacity: 1;
+  filter: drop-shadow(0 0 4px currentColor);
+}
+
+.led-d1:not(.lit),
+.led-d2:not(.lit) {
+  opacity: 0.22;
+}
+
+/* Tactile Workshop Bench Enclosure */
+.sim-card {
+  position: relative;
+  background: var(--card);
+  border: 1px solid var(--line-strong);
+  border-radius: 16px;
+  padding: 20px;
+  margin-bottom: 24px;
+  box-shadow: var(--sh);
+}
+
+.sim-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding-bottom: 14px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid var(--line);
+}
+
+.sim-head b {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 26px;
+  color: var(--ink);
+}
+
+.sim-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 11px;
+  border-radius: 5px;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  background: color-mix(in srgb, var(--acc, var(--a)) 14%, var(--bg-elev));
+  color: var(--acc, var(--a-ink));
+  border: 1px solid color-mix(in srgb, var(--acc, var(--a)) 36%, var(--line));
+}
+
+.sim-pill.warn {
+  background: color-mix(in srgb, var(--warn) 14%, var(--bg-elev));
+  color: var(--warn);
+  border-color: color-mix(in srgb, var(--warn) 40%, var(--line));
+}
+
+.sim-pill.danger {
+  background: color-mix(in srgb, var(--danger) 14%, var(--bg-elev));
+  color: var(--danger);
+  border-color: color-mix(in srgb, var(--danger) 42%, var(--line));
+}
+
+.sim-pill.ok {
+  background: color-mix(in srgb, var(--ok) 14%, var(--bg-elev));
+  color: var(--ok);
+  border-color: color-mix(in srgb, var(--ok) 40%, var(--line));
+}
+
+.sim-stage {
+  background: var(--bg-elev);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 12px;
+  margin-bottom: 16px;
+}
+
+.sim-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding: 12px 15px;
+  border-radius: 10px;
+  background: var(--bg-elev);
+  border: 1px solid var(--line);
+}
+
+.sim-ctrl {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex: 1;
+  min-width: 220px;
+}
+
+.sim-ctrl label {
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+/* Tactile Machined Fader (Braun / Mitutoyo Style) */
+.sim-range {
+  -webkit-appearance: none;
+  appearance: none;
+  flex: 1;
+  height: 5px;
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--line-strong) 90%, var(--bg));
+  cursor: pointer;
+  outline: none;
+}
+
+.sim-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 16px;
+  border-radius: 3px;
+  background: var(--acc, var(--a));
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
+  cursor: ew-resize;
+  transition: transform 0.14s ease;
+}
+
+.sim-range::-webkit-slider-thumb:hover {
+  transform: scale(1.08);
+}
+
+.sim-range::-moz-range-thumb {
+  width: 20px;
+  height: 16px;
+  border-radius: 3px;
+  background: var(--acc, var(--a));
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  cursor: ew-resize;
+}
+
+.sim-val {
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 15px;
+  font-weight: 600;
+  min-width: 78px;
+  text-align: right;
+  color: var(--ink);
+  padding: 4px 10px;
+  border-radius: 5px;
+  background: var(--card);
+  border: 1px solid var(--line-strong);
+}
+
+.sim-btns {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.sim-btn {
+  padding: 7px 13px;
+  border-radius: 6px;
+  border: 1px solid var(--line-strong);
+  background: var(--card);
+  color: var(--ink);
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: border-color 0.16s ease, background-color 0.16s ease, color 0.16s ease, transform 0.14s ease;
+}
+
+.sim-btn:hover {
+  border-color: var(--ink);
+}
+
+.sim-btn:active {
+  transform: translateY(1px);
+}
+
+.sim-btn.on {
+  background: var(--acc, var(--a));
+  color: #fff;
+  border-color: transparent;
+}
+
+.sim-metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.sim-m {
+  background: var(--bg-elev);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 11px 13px;
+  border-top: 2px solid color-mix(in srgb, var(--acc, var(--a)) 60%, var(--line));
+}
+
+.sim-m small {
+  display: block;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.sim-m b {
+  display: block;
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 14px;
+  font-weight: 600;
+  margin-top: 4px;
+  color: var(--ink);
+}
+
+/* 3D WebGL CAD Viewport */
+.sim-head-acts {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.sim-3d-wrap {
+  position: relative;
+  width: 100%;
+  height: 430px;
+  border-radius: 9px;
+  overflow: hidden;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.sim-3d-wrap[hidden] {
+  display: none;
+}
+
+.sim-3d-fallback {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  text-align: center;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.sim-3d-fallback[hidden] {
+  display: none;
+}
+
+.sim-3d-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  cursor: grab;
+  touch-action: none;
+}
+
+.sim-3d-canvas:active {
+  cursor: grabbing;
+}
+
+.sim-3d-hud {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 10px;
+  border-radius: 5px;
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink);
+  background: color-mix(in srgb, var(--card) 88%, transparent);
+  border: 1px solid var(--line-strong);
+  pointer-events: none;
+}
+
+.sim-3d-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--ok);
+}
+
+.sim-3d-cam,
+.sim-3d-opts {
+  position: absolute;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+
+.sim-3d-cam {
+  top: 12px;
+  right: 12px;
+}
+
+.sim-3d-opts {
+  bottom: 12px;
+  left: 12px;
+}
+
+.sim-3d-btn {
+  padding: 5px 9px;
+  border-radius: 5px;
+  border: 1px solid var(--line-strong);
+  background: color-mix(in srgb, var(--card) 90%, transparent);
+  color: var(--ink);
+  font-family: var(--mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: border-color 0.16s ease, background-color 0.16s ease, color 0.16s ease;
+}
+
+.sim-3d-btn:hover {
+  border-color: var(--ink);
+}
+
+.sim-3d-btn.on {
+  background: var(--acc, var(--a));
+  color: #fff;
+  border-color: transparent;
+}
+
+.sim-3d-legend {
+  position: absolute;
+  bottom: 44px;
+  right: 12px;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 8px 10px;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--card) 92%, transparent);
+  border: 1px solid var(--line-strong);
+  font-family: var(--mono);
+  font-size: 9.5px;
+  font-weight: 600;
+  color: var(--ink);
+  pointer-events: none;
+}
+
+.sim-3d-legend[hidden] {
+  display: none;
+}
+
+.sim-3d-grad {
+  width: 130px;
+  height: 6px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, #0284c7, #06b6d4, #22c55e, #f59e0b, #ef4444);
+}
+
+.sim-3d-scale {
+  display: flex;
+  justify-content: space-between;
+  font-size: 9px;
+  color: var(--muted);
+}
+
+.sim-3d-hint {
+  position: absolute;
+  bottom: 12px;
+  right: 12px;
+  z-index: 2;
+  padding: 5px 10px;
+  border-radius: 5px;
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--muted);
+  background: color-mix(in srgb, var(--card) 86%, transparent);
+  border: 1px solid var(--line);
+  pointer-events: none;
+}
+
+/* Home Interactive 3D Lab Tabs */
+.lab-tabs {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+
+.lab-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 15px;
+  border-radius: 7px;
+  border: 1px solid var(--line-strong);
+  background: var(--card);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.16s ease, background-color 0.16s ease, transform 0.16s ease;
+}
+
+.lab-tab:hover {
+  border-color: var(--ink);
+  transform: translateY(-1px);
+}
+
+.lab-tab.on {
+  background: var(--ink);
+  color: var(--bg);
+  border-color: var(--ink);
+}
+
+.lab-tab small {
+  font-family: var(--mono);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  opacity: 0.72;
+  font-weight: 500;
+}
+
+.lab-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-top: -6px;
+  padding: 14px 18px;
+  border-radius: 12px;
+  background: var(--card);
+  border: 1px solid var(--line);
+}
+
+.lab-foot p {
+  font-size: 13.5px;
+  color: var(--muted);
+  margin: 0;
+  max-width: 68ch;
+}
+
+.pi-badges {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.pi-badge.sim3d {
+  background: var(--acc, var(--a));
+  color: #fff;
+  border-color: transparent;
+}
+
+@media (max-width: 640px) {
+  .sim-card {
+    padding: 14px;
+    border-radius: 14px;
+  }
+
+  .sim-head b {
+    font-size: 22px;
+  }
+
+  .sim-stage {
+    padding: 8px;
+  }
+
+  .sim-ctrl {
+    flex-wrap: wrap;
+    min-width: 0;
+    width: 100%;
+  }
+
+  .sim-range {
+    min-width: 140px;
+  }
+
+  .sim-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .sim-3d-wrap {
+    height: 330px;
+  }
+
+  .sim-3d-cam {
+    top: 44px;
+    left: 10px;
+    right: auto;
+  }
+
+  .sim-3d-hint {
+    display: none;
+  }
+
+  .sim-3d-legend {
+    bottom: 48px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flow,
+  .air-flow {
+    animation: none !important;
+  }
+}

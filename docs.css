@@ -1,0 +1,1205 @@
+/* ==========================================================================
+   Project Documentation Hub & Tactile Engineering Dossier Reader
+   Reports, Form 1 Design Filing, BOM Tables, Outline Rail & Print Export
+   ========================================================================== */
+
+.cs-hero-acts {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 22px;
+}
+
+.cs-doc-btn {
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.36);
+  background: rgba(11, 12, 18, 0.42);
+}
+
+.cs-doc-btn:hover {
+  color: #fff;
+  border-color: #fff;
+  background: rgba(11, 12, 18, 0.68);
+}
+
+/* Readable per-project accent ink across Dark & Drafting Paper Light themes */
+.doc-hub-card,
+.doc-sheet,
+.doc-reader-layout,
+.doc-modal-box,
+#projectDocs {
+  --doc-ink: color-mix(in srgb, var(--acc, var(--a)) 82%, var(--ink));
+}
+
+html[data-theme="light"] .doc-hub-card,
+html[data-theme="light"] .doc-sheet,
+html[data-theme="light"] .doc-reader-layout,
+html[data-theme="light"] .doc-modal-box,
+html[data-theme="light"] #projectDocs {
+  --doc-ink: color-mix(in srgb, var(--acc, var(--a)) 84%, #0b0c12);
+}
+
+/* ==========================================================================
+   Home Page Engineering Dossier Hub (Bento + Blueprint Folder Cards)
+   ========================================================================== */
+
+.doc-hub-summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding: 8px 14px;
+  border-radius: 8px;
+  background: var(--card);
+  border: 1px solid var(--line-strong);
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.doc-hub-summary span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.doc-hub-summary span + span {
+  padding-left: 14px;
+  border-left: 1px solid var(--line);
+}
+
+.doc-hub-summary b {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.doc-hub-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.doc-hub-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 22px 24px 20px;
+  border-radius: 15px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-top: 2.5px solid color-mix(in srgb, var(--acc, var(--a)) 76%, var(--line));
+  box-shadow: var(--sh-sm);
+  text-align: left;
+  cursor: pointer;
+  overflow: hidden;
+  transition: border-color 0.2s ease, transform 0.22s var(--ease-out), box-shadow 0.24s ease;
+}
+
+.doc-hub-card::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 24px;
+  height: 24px;
+  background: linear-gradient(225deg, var(--bg) 46%, color-mix(in srgb, var(--acc, var(--a)) 26%, var(--line-strong)) 48%, var(--bg-elev) 54%);
+  border-bottom-left-radius: 6px;
+  pointer-events: none;
+  opacity: 0.72;
+  transition: opacity 0.2s ease;
+}
+
+.doc-hub-card:hover {
+  border-color: color-mix(in srgb, var(--acc, var(--a)) 54%, var(--line-strong));
+  box-shadow: var(--sh);
+}
+
+.doc-hub-card:hover::after {
+  opacity: 1;
+}
+
+.doc-hub-top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.doc-hub-top small {
+  margin-left: auto;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.doc-code {
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+  padding: 3px 7px;
+  border-radius: 4px;
+  background: var(--bg-elev);
+  border: 1px solid var(--line);
+}
+
+.doc-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 9px;
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--acc, var(--a)) 14%, var(--bg-elev));
+  color: var(--doc-ink);
+  border: 1px solid color-mix(in srgb, var(--acc, var(--a)) 36%, var(--line));
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.doc-card-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 114px;
+  gap: 16px;
+  align-items: center;
+  flex: 1;
+}
+
+.doc-card-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.doc-hub-card h3 {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 25px;
+  line-height: 1.14;
+  color: var(--ink);
+  transition: color 0.18s ease;
+}
+
+.doc-hub-card:hover h3 {
+  color: var(--doc-ink);
+}
+
+.doc-hub-card p {
+  font-size: 13.5px;
+  color: var(--muted);
+  line-height: 1.58;
+}
+
+/* Mini Mounted CAD Plate Preview inside Dossier Card */
+.doc-card-thumb {
+  width: 114px;
+  aspect-ratio: 4 / 3;
+  border-radius: 9px;
+  padding: 7px;
+  background-color: var(--plate-bg);
+  background-image:
+    linear-gradient(to right, var(--plate-grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--plate-grid) 1px, transparent 1px);
+  background-size: 12px 12px;
+  border: 1px solid var(--line-strong);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  transition: transform 0.36s var(--ease-out), border-color 0.2s ease;
+}
+
+.doc-card-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+
+.doc-hub-card:hover .doc-card-thumb {
+  transform: scale(1.04);
+  border-color: color-mix(in srgb, var(--acc, var(--a)) 60%, var(--line-strong));
+}
+
+.doc-card-spec {
+  width: 114px;
+  aspect-ratio: 4 / 3;
+  border-radius: 9px;
+  padding: 10px 8px;
+  background: color-mix(in srgb, var(--acc, var(--a)) 9%, var(--bg-elev));
+  border: 1px dashed color-mix(in srgb, var(--acc, var(--a)) 45%, var(--line));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 2px;
+}
+
+.doc-card-spec b {
+  font-family: var(--disp);
+  font-size: 27px;
+  line-height: 0.95;
+  letter-spacing: 0.03em;
+  color: var(--doc-ink);
+}
+
+.doc-card-spec span {
+  font-family: var(--mono);
+  font-size: 9px;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.doc-card-spec small {
+  margin-top: 3px;
+  font-family: var(--mono);
+  font-size: 8.5px;
+  color: var(--ink-2);
+  opacity: 0.85;
+}
+
+.doc-hub-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--line-strong);
+}
+
+.doc-hub-foot small {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.doc-hub-go {
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--doc-ink);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  transition: transform 0.2s var(--ease-out);
+}
+
+.doc-hub-card:hover .doc-hub-go {
+  transform: translateX(4px);
+}
+
+/* Signature Full-Width Featured Form 1 Patent Dossier Card */
+.doc-hub-featured {
+  grid-column: span 2;
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(260px, 0.95fr);
+  gap: 24px;
+  align-items: stretch;
+  padding: 26px 28px;
+  background:
+    radial-gradient(520px circle at 96% 10%, color-mix(in srgb, var(--acc, var(--a)) 14%, transparent), transparent 64%),
+    var(--card);
+}
+
+.doc-feat-copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.doc-hub-featured h3 {
+  font-size: clamp(28px, 3vw, 36px);
+  line-height: 1.08;
+}
+
+.doc-hub-featured p {
+  font-size: 14.5px;
+  max-width: 58ch;
+}
+
+.doc-feat-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 2px;
+}
+
+.doc-feat-chips span {
+  padding: 4px 10px;
+  border-radius: 5px;
+  background: var(--bg-elev);
+  border: 1px solid var(--line-strong);
+  font-family: var(--mono);
+  font-size: 10.5px;
+  color: var(--ink-2);
+}
+
+.doc-feat-seal {
+  font-family: var(--mono);
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: var(--doc-ink);
+  padding: 4px 9px;
+  border-radius: 4px;
+  border: 1px dashed color-mix(in srgb, var(--acc, var(--a)) 52%, var(--line));
+  background: color-mix(in srgb, var(--acc, var(--a)) 9%, var(--bg-elev));
+}
+
+.doc-feat-preview {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 14px;
+  border-radius: 11px;
+  background: var(--bg-elev);
+  border: 1px solid var(--line-strong);
+}
+
+.doc-fstrip-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--mono);
+  font-size: 9.5px;
+  letter-spacing: 0.12em;
+  color: var(--muted);
+}
+
+.doc-fstrip-head b {
+  color: var(--doc-ink);
+}
+
+.doc-fstrip {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  flex: 1;
+}
+
+.doc-fplate {
+  position: relative;
+  border-radius: 7px;
+  padding: 8px 6px 20px;
+  background-color: var(--plate-bg);
+  background-image:
+    linear-gradient(to right, var(--plate-grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--plate-grid) 1px, transparent 1px);
+  background-size: 12px 12px;
+  border: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  min-height: 112px;
+  transition: transform 0.35s var(--ease-out);
+}
+
+.doc-fplate img {
+  width: 100%;
+  height: 100%;
+  max-height: 86px;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+
+.doc-fplate span {
+  position: absolute;
+  left: 6px;
+  bottom: 5px;
+  font-family: var(--mono);
+  font-size: 8.5px;
+  font-weight: 600;
+  color: #36415c;
+  letter-spacing: 0.08em;
+}
+
+.doc-hub-featured:hover .doc-fplate:nth-child(1) { transform: translateY(-2px); }
+.doc-hub-featured:hover .doc-fplate:nth-child(2) { transform: translateY(-4px); }
+.doc-hub-featured:hover .doc-fplate:nth-child(3) { transform: translateY(-2px); }
+
+/* ==========================================================================
+   Inline Case Study Documentation Panel & Tabs
+   ========================================================================== */
+
+.doc-panel {
+  background: var(--card);
+  border: 1px solid var(--line-strong);
+  border-radius: 16px;
+  padding: 22px;
+  box-shadow: var(--sh);
+}
+
+.doc-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 18px;
+}
+
+.doc-tabs {
+  display: flex;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+
+.doc-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 13px;
+  border-radius: 7px;
+  border: 1px solid var(--line-strong);
+  background: var(--bg-elev);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink-2);
+  cursor: pointer;
+  transition: border-color 0.16s ease, background-color 0.16s ease, color 0.16s ease;
+}
+
+.doc-tab:hover {
+  border-color: var(--acc, var(--a));
+  color: var(--ink);
+}
+
+.doc-tab.on {
+  background: var(--acc, var(--a));
+  color: #fff;
+  border-color: transparent;
+}
+
+.doc-tab small {
+  font-family: var(--mono);
+  font-size: 9.5px;
+  letter-spacing: 0.06em;
+  opacity: 0.82;
+}
+
+.doc-acts {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* ==========================================================================
+   Engineering Dossier Sheet (ISO Title-Block, Steps Rail & Tables)
+   ========================================================================== */
+
+.doc-sheet {
+  position: relative;
+  background: var(--bg-elev);
+  border: 1px solid var(--line-strong);
+  border-top: 3px solid var(--acc, var(--a));
+  border-radius: 12px;
+  padding: clamp(20px, 3vw, 32px);
+  overflow: hidden;
+}
+
+.doc-banner {
+  position: relative;
+  padding-bottom: 20px;
+  margin-bottom: 0;
+  border-bottom: 1px solid var(--line);
+  background:
+    radial-gradient(460px circle at 100% 0%, color-mix(in srgb, var(--acc, var(--a)) 11%, transparent), transparent 65%);
+}
+
+.doc-banner-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.doc-banner-tags {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.doc-status {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.doc-stamp {
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: var(--doc-ink);
+  padding: 4px 9px;
+  border-radius: 4px;
+  border: 1px dashed color-mix(in srgb, var(--acc, var(--a)) 50%, var(--line));
+  background: color-mix(in srgb, var(--acc, var(--a)) 8%, var(--card));
+}
+
+.doc-banner h3 {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(25px, 2.9vw, 35px);
+  line-height: 1.12;
+  color: var(--ink);
+}
+
+.doc-banner p {
+  margin-top: 8px;
+  font-size: 14.5px;
+  color: var(--muted);
+  max-width: 66ch;
+}
+
+/* Framed ISO Drawing Spec Block */
+.doc-meta-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+  margin: 18px 0 24px;
+  border: 1px solid var(--line-strong);
+  border-radius: 9px;
+  background: var(--card);
+  overflow: hidden;
+}
+
+.doc-meta-cell {
+  padding: 12px 14px;
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.doc-meta-cell:last-child {
+  border-right: 0;
+}
+
+.doc-meta-grid small {
+  display: block;
+  font-family: var(--mono);
+  font-size: 9.5px;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.doc-meta-grid b {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+  margin-top: 4px;
+  line-height: 1.38;
+}
+
+.doc-body {
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+}
+
+.doc-sec {
+  scroll-margin-top: 18px;
+}
+
+.doc-sec h4 {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--doc-ink);
+  margin-bottom: 12px;
+}
+
+.doc-sec h4::before {
+  content: "";
+  width: 14px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--acc, var(--a));
+  flex: none;
+}
+
+.doc-sec p {
+  font-size: 14.5px;
+  line-height: 1.72;
+  color: var(--ink-2);
+  margin-bottom: 10px;
+}
+
+.doc-sec p:last-child {
+  margin-bottom: 0;
+}
+
+/* Precision Bullet List */
+.doc-ul {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  font-size: 14px;
+  color: var(--ink-2);
+  line-height: 1.62;
+}
+
+.doc-ul li {
+  position: relative;
+  padding: 10px 14px 10px 30px;
+  border-radius: 8px;
+  background: var(--card);
+  border: 1px solid var(--line);
+}
+
+.doc-ul li::before {
+  content: "";
+  position: absolute;
+  left: 13px;
+  top: 17px;
+  width: 6px;
+  height: 6px;
+  border-radius: 2px;
+  background: var(--acc, var(--a));
+}
+
+.doc-lead {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+/* Numbered Engineering Procedure Steps */
+.doc-steps {
+  list-style: none;
+  counter-reset: docStep;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.doc-steps li {
+  counter-increment: docStep;
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr);
+  align-items: start;
+  gap: 12px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--ink-2);
+}
+
+.doc-steps li::before {
+  content: counter(docStep, decimal-leading-zero);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 24px;
+  border-radius: 5px;
+  background: color-mix(in srgb, var(--acc, var(--a)) 14%, var(--bg-elev));
+  border: 1px solid color-mix(in srgb, var(--acc, var(--a)) 36%, var(--line));
+  font-family: var(--mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--doc-ink);
+}
+
+/* Tables & BOM */
+.doc-table-wrap {
+  overflow-x: auto;
+  border-radius: 10px;
+  border: 1px solid var(--line-strong);
+  background: var(--card);
+}
+
+.doc-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+  font-variant-numeric: tabular-nums;
+  text-align: left;
+}
+
+.doc-table th {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  padding: 11px 14px;
+  border-bottom: 1px solid var(--line-strong);
+  background: var(--bg-elev);
+}
+
+.doc-table td {
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--line);
+  color: var(--ink);
+}
+
+.doc-table tbody tr:hover td {
+  background: color-mix(in srgb, var(--acc, var(--a)) 5%, transparent);
+}
+
+.doc-table tr:last-child td {
+  border-bottom: 0;
+}
+
+.doc-bom-total td {
+  font-weight: 700;
+  font-family: var(--mono);
+  color: var(--doc-ink);
+  background: color-mix(in srgb, var(--acc, var(--a)) 11%, var(--card));
+  border-top: 1px solid color-mix(in srgb, var(--acc, var(--a)) 40%, var(--line));
+}
+
+.doc-note {
+  margin-top: 12px;
+  padding: 12px 15px;
+  border-radius: 8px;
+  border: 1px solid color-mix(in srgb, var(--acc, var(--a)) 30%, var(--line));
+  border-left: 3px solid var(--acc, var(--a));
+  background: color-mix(in srgb, var(--acc, var(--a)) 8%, var(--card));
+  font-size: 13.5px;
+  color: var(--ink);
+}
+
+/* Referenced CAD Representation Plates */
+.doc-figs {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 11px;
+}
+
+.doc-fig-btn {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 8px;
+  border-radius: 9px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  cursor: pointer;
+  text-align: left;
+  transition: border-color 0.18s ease, transform 0.2s var(--ease-out), box-shadow 0.2s ease;
+}
+
+.doc-fig-btn:hover {
+  border-color: var(--acc, var(--a));
+  transform: translateY(-2px);
+  box-shadow: var(--sh-sm);
+}
+
+.doc-fig-plate {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  border-radius: 6px;
+  padding: 6px;
+  background-color: var(--plate-bg);
+  background-image:
+    linear-gradient(to right, var(--plate-grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--plate-grid) 1px, transparent 1px);
+  background-size: 12px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.doc-fig-plate img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+
+.doc-fig-zm {
+  position: absolute;
+  right: 5px;
+  bottom: 5px;
+  width: 20px;
+  height: 20px;
+  border-radius: 4px;
+  display: grid;
+  place-items: center;
+  background: rgba(11, 12, 18, 0.78);
+  color: #f4f3ef;
+  font-size: 11px;
+  opacity: 0.78;
+  transition: background-color 0.16s ease, opacity 0.16s ease;
+}
+
+.doc-fig-btn:hover .doc-fig-zm {
+  background: var(--acc, var(--a));
+  opacity: 1;
+}
+
+.doc-fig-lbl {
+  font-family: var(--mono);
+  font-size: 9.5px;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.doc-fig-lbl b {
+  color: var(--doc-ink);
+}
+
+/* Sheet Footer Quick-Next Switcher */
+.doc-sheet-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 28px;
+  padding-top: 18px;
+  border-top: 1px dashed var(--line-strong);
+}
+
+.doc-sheet-idx {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+}
+
+.doc-next-btn {
+  padding: 8px 14px;
+  border-radius: 7px;
+  border: 1px solid color-mix(in srgb, var(--acc, var(--a)) 45%, var(--line));
+  background: color-mix(in srgb, var(--acc, var(--a)) 12%, var(--card));
+  color: var(--doc-ink);
+  font-family: var(--mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.16s ease, color 0.16s ease, transform 0.16s ease;
+}
+
+.doc-next-btn:hover {
+  background: var(--acc, var(--a));
+  color: #fff;
+  transform: translateX(2px);
+}
+
+/* ==========================================================================
+   Fullscreen Document Reader Modal (With Sticky Section Outline Rail)
+   ========================================================================== */
+
+.doc-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 85;
+  background: rgba(8, 9, 16, 0.82);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  place-items: center;
+  padding: clamp(12px, 2.8vw, 26px);
+  display: none;
+}
+
+.doc-modal.open {
+  display: grid;
+  pointer-events: auto;
+}
+
+.doc-modal-box {
+  width: min(1080px, 100%);
+  max-height: 91vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--card);
+  border: 1px solid var(--line-strong);
+  border-radius: 16px;
+  box-shadow: 0 32px 80px rgba(0, 0, 0, 0.56);
+  overflow: hidden;
+  animation: modalRise 0.3s var(--ease-out) both;
+}
+
+@keyframes modalRise {
+  from { opacity: 0; transform: translate3d(0, 16px, 0) scale(0.975); }
+  to { opacity: 1; transform: none; }
+}
+
+.doc-modal-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding: 15px 22px;
+  background: var(--card);
+}
+
+.doc-modal-prog {
+  width: 100%;
+  height: 2.5px;
+  background: var(--line);
+  flex: none;
+}
+
+.doc-modal-prog span {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: var(--acc, var(--a));
+  transition: width 0.08s linear;
+}
+
+.doc-modal-head small {
+  display: block;
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--doc-ink);
+  margin-bottom: 6px;
+}
+
+.doc-close {
+  width: 34px;
+  height: 34px;
+  border-radius: 7px;
+  border: 1px solid var(--line-strong);
+  background: var(--bg-elev);
+  color: var(--ink);
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 700;
+  transition: border-color 0.16s ease, color 0.16s ease, background-color 0.16s ease;
+}
+
+.doc-close:hover {
+  border-color: var(--acc, var(--a));
+  color: var(--doc-ink);
+}
+
+.doc-modal-scroll {
+  overflow-y: auto;
+  padding: 20px clamp(16px, 2.6vw, 26px) 28px;
+}
+
+.doc-reader-layout {
+  display: grid;
+  grid-template-columns: 215px minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+
+/* Sticky Left Section Outline Sidebar */
+.doc-toc {
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 14px;
+  border-radius: 11px;
+  background: var(--bg-elev);
+  border: 1px solid var(--line);
+}
+
+.doc-toc-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.doc-toc-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--acc, var(--a));
+}
+
+.doc-toc-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.doc-toc-link {
+  width: 100%;
+  text-align: left;
+  padding: 7px 10px;
+  border-radius: 6px;
+  border: 0;
+  border-left: 2px solid transparent;
+  background: transparent;
+  font-size: 12px;
+  line-height: 1.35;
+  color: var(--muted);
+  cursor: pointer;
+  transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+}
+
+.doc-toc-link:hover {
+  color: var(--ink);
+  background: var(--card);
+}
+
+.doc-toc-link.on {
+  color: var(--ink);
+  font-weight: 600;
+  border-left-color: var(--acc, var(--a));
+  background: color-mix(in srgb, var(--acc, var(--a)) 12%, var(--card));
+}
+
+.doc-toc-meta {
+  display: grid;
+  gap: 8px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--line-strong);
+}
+
+.doc-toc-meta small {
+  display: block;
+  font-family: var(--mono);
+  font-size: 9.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.doc-toc-meta b {
+  display: block;
+  font-size: 12.5px;
+  color: var(--ink);
+  margin-top: 2px;
+}
+
+/* Clean PDF / Print Export Mode */
+.doc-print-host {
+  display: none;
+}
+
+@media print {
+  body.doc-printing > *:not(#docPrintHost) {
+    display: none !important;
+  }
+
+  body.doc-printing #docPrintHost {
+    display: block !important;
+    padding: 0;
+    color: #000;
+  }
+
+  body.doc-printing .doc-sheet {
+    border: 0;
+    background: #fff;
+    padding: 0;
+  }
+
+  body.doc-printing .doc-fig-btn {
+    break-inside: avoid;
+  }
+}
+
+@media (max-width: 920px) {
+  .doc-hub-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .doc-hub-featured {
+    grid-column: span 1;
+    grid-template-columns: 1fr;
+  }
+
+  .doc-reader-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .doc-toc {
+    position: static;
+  }
+
+  .doc-toc-nav {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .doc-toc-link {
+    width: auto;
+    border-left: 0;
+    border: 1px solid var(--line);
+    padding: 5px 9px;
+    font-size: 11px;
+  }
+
+  .doc-toc-link.on {
+    border-color: var(--acc, var(--a));
+  }
+
+  .doc-toc-meta {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .doc-panel {
+    padding: 14px;
+    border-radius: 14px;
+  }
+
+  .doc-modal-bar {
+    padding: 12px 14px;
+  }
+
+  .doc-card-main {
+    grid-template-columns: 1fr;
+  }
+
+  .doc-card-thumb,
+  .doc-card-spec {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    max-height: 136px;
+  }
+
+  .doc-fstrip {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .doc-hub-featured {
+    padding: 20px 18px;
+  }
+}

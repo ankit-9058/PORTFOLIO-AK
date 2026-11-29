@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Ankit Kumar — Mechanical Design</title>
+  <meta name="description"
+    content="Portfolio of Ankit Kumar, Mechanical Engineering student and Virtual Labs intern at Dayalbagh Educational Institute, Agra. CAD assemblies, ANSYS simulation, enclosures, and Form 1 design filing.">
+  <link rel="icon"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b0c12'/%3E%3Cg fill='none' stroke='%23586bff' stroke-width='2.3' stroke-linecap='round'%3E%3Ccircle cx='16' cy='16' r='5.5'/%3E%3Cpath d='M16 4.5v3.5M16 24v3.5M4.5 16H8M24 16h3.5M7.9 7.9l2.5 2.5M21.6 21.6l2.5 2.5M24.1 7.9l-2.5 2.5M10.4 21.6l-2.5 2.5'/%3E%3C/g%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet">
+  </noscript>
+  <script src="js/theme-init.js?v=13"></script>
+  <link rel="stylesheet" href="css/style.css?v=14">
+  <link rel="stylesheet" href="css/simulations.css?v=13">
+  <link rel="stylesheet" href="css/docs.css?v=14">
+</head>
+
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div id="progress" aria-hidden="true"></div>
+
+  <!-- Tactile Layered Drafting-Sheet Route Transition -->
+  <div id="routeCurtain" aria-hidden="true">
+    <div class="rc-layer rc-tape"></div>
+    <div class="rc-layer rc-sheet">
+      <div class="rc-mark">
+        <span class="rc-tag" id="rcTag">Sheet</span>
+        <span class="rc-title" id="rcLabel">Selected Work</span>
+      </div>
+    </div>
+  </div>
+
+  <header class="nav" id="siteNav">
+    <a class="logo" href="#home" aria-label="Ankit Kumar — Home">
+      <span class="logo-gear" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round">
+          <circle cx="12" cy="12" r="3.6" />
+          <path d="M12 2.5v2.8M12 18.7v2.8M2.5 12h2.8M18.7 12h2.8M5.3 5.3l2 2M16.7 16.7l2 2M18.7 5.3l-2 2M7.3 16.7l-2 2" />
+        </svg>
+      </span>
+      <span class="logo-name">ANKIT KUMAR</span>
+    </a>
+
+    <nav class="links" id="links" aria-label="Primary Navigation">
+      <a data-h="home" href="#home">Home</a>
+      <a data-h="work" href="#work">Work</a>
+      <a data-h="simLab" href="#simLab">3D Lab</a>
+      <a data-h="docsHub" href="#docsHub">Docs &amp; Form 1</a>
+      <a data-h="services" href="#services">Services</a>
+      <a data-h="about" href="#about">About</a>
+      <a data-h="contact" href="#contact">Contact</a>
+    </nav>
+
+    <div class="nav-acts">
+      <button class="cmd-btn" id="cmdBtn" type="button" aria-label="Open quick jump menu (Command K)" title="Quick jump (⌘K)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" />
+        </svg>
+        <kbd>⌘K</kbd>
+      </button>
+      <button class="theme-btn" id="themeToggle" type="button" aria-label="Switch to drafting paper light mode" title="Toggle Dark / Light mode">
+        <svg class="ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M19.1 4.9l-1.8 1.8M6.7 17.3l-1.8 1.8"/>
+        </svg>
+        <svg class="ic-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+          <path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/>
+        </svg>
+      </button>
+      <a class="nav-cta" href="#contact"><span>Say hello</span><span class="cta-arr" aria-hidden="true">&rarr;</span></a>
+      <button class="menu-btn" id="menuBtn" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="links">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path d="M3 7h18M3 12h18M3 17h18" />
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1"></main>
+
+  <footer class="ft">
+    <div class="wrap ftw">
+      <div class="ft-brand">
+        <span class="logo-name">ANKIT KUMAR</span>
+        <span class="ft-role">Mechanical Engineering, DEI Agra &middot; Virtual Labs Intern</span>
+      </div>
+      <span id="ftEmail" class="ft-links"></span>
+      <a class="ft-top" href="#home">Top &uarr;</a>
+    </div>
+  </footer>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Circular Progress Back-to-Top Control -->
+  <button id="toTop" type="button" aria-label="Scroll back to top" title="Back to top">
+    <svg class="totop-ring" viewBox="0 0 44 44" aria-hidden="true">
+      <circle class="totop-track" cx="22" cy="22" r="19" />
+      <circle class="totop-fill" id="toTopRing" cx="22" cy="22" r="19" />
+    </svg>
+    <span class="totop-arr" aria-hidden="true">&uarr;</span>
+  </button>
+
+  <!-- Quick-Jump Command Palette (Cmd+K / Ctrl+K) -->
+  <div id="cmdModal" role="dialog" aria-modal="true" aria-label="Quick navigation search" aria-hidden="true">
+    <div class="cmd-box">
+      <div class="cmd-head">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" />
+        </svg>
+        <input id="cmdInput" type="search" placeholder="Jump to project, 3D model, Form 1 report, or action..." autocomplete="off" spellcheck="false">
+        <button type="button" class="cmd-esc" id="cmdClose" aria-label="Close quick jump">ESC</button>
+      </div>
+      <div class="cmd-list" id="cmdList" role="listbox"></div>
+      <div class="cmd-foot">
+        <span><kbd>&uarr;</kbd><kbd>&darr;</kbd> navigate</span>
+        <span><kbd>&crarr;</kbd> open</span>
+        <span><kbd>ESC</kbd> close</span>
+      </div>
+    </div>
+  </div>
+
+  <div id="lb" role="dialog" aria-modal="true" aria-label="Project photo viewer" aria-hidden="true">
+    <div class="lb-box">
+      <div class="lb-bar">
+        <span class="lb-cnt" id="lbCnt">1 / 1</span>
+        <div class="lb-acts">
+          <a class="lb-link" id="lbLink" href="#work" hidden>Open case study &rarr;</a>
+          <button class="lb-btn" id="lbClose" type="button" aria-label="Close viewer">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M18 6 6 18M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+      <div class="lb-stage">
+        <button class="lb-btn lb-nav prev" id="lbPrev" type="button" aria-label="Previous photo">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="m15 18-6-6 6-6" />
+          </svg>
+        </button>
+        <div class="lb-frame"><img id="lbImg" src="" alt=""></div>
+        <button class="lb-btn lb-nav next" id="lbNext" type="button" aria-label="Next photo">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="m9 18 6-6-6-6" />
+          </svg>
+        </button>
+      </div>
+      <div class="lb-cap"><b id="lbTitle"></b><span id="lbDesc"></span></div>
+    </div>
+  </div>
+
+  <script src="js/photos.js"></script>
+  <script src="js/schematics.js?v=3"></script>
+  <script src="js/vendor/three.min.js"></script>
+  <script src="js/sim3d.js?v=2"></script>
+  <script src="js/simulations.js?v=3"></script>
+  <script src="js/docs.js?v=14"></script>
+  <script src="js/app.js?v=14"></script>
+</body>
+
+</html>
